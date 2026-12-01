@@ -1,0 +1,262 @@
+/* ==========================================================
+   FINANCE MODULE — additive stylesheet.
+   dashboard.css is untouched. Scoped mostly via fin- prefix.
+   ========================================================== */
+
+.fin-page, .fin-page * {
+    font-family: 'Cairo', sans-serif;
+}
+
+.fin-page {
+    --fin-income: #10B981;
+    --fin-expense: #ef4444;
+    --fin-blue: #0A192F;
+    --fin-gold: #FBBF24;
+}
+
+.fin-alert{
+    margin-top:20px; padding:14px 18px; border-radius:12px; font-size:14px; font-weight:600;
+}
+.fin-alert-success{ background:#d1fae5; color:#065f46; border-right:4px solid var(--fin-income); }
+.fin-alert-error{ background:#fee2e2; color:#991b1b; border-right:4px solid var(--fin-expense); }
+
+/* ---------- STAT CARDS ---------- */
+.fin-stats{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+}
+.fin-stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+    transition:.25s;
+}
+.fin-stat-card:hover{ transform:translateY(-3px); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+.fin-stat-icon{
+    width:52px; height:52px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;
+}
+.fin-stat-card.income .fin-stat-icon{ background:#d1fae5; color:var(--fin-income); }
+.fin-stat-card.expense .fin-stat-icon{ background:#fee2e2; color:var(--fin-expense); }
+.fin-stat-card.outstanding .fin-stat-icon{ background:#fef3c7; color:#b45309; }
+.fin-stat-card h3{ font-size:22px; color:#1e293b; margin-bottom:2px; }
+.fin-stat-card p{ font-size:12px; color:#64748b; font-weight:600; }
+
+/* ---------- QUICK LINKS ---------- */
+.fin-quick-links{ margin-top:18px; display:flex; gap:12px; }
+.fin-quick-links a{
+    background:var(--fin-blue); color:#fff; text-decoration:none;
+    padding:12px 22px; border-radius:12px; font-weight:600; font-size:14px;
+    display:flex; align-items:center; gap:8px; transition:.2s;
+}
+.fin-quick-links a:hover{ opacity:.9; transform:translateY(-2px); }
+.fin-quick-links a.secondary{ background:#fff; color:var(--fin-blue); border:1px solid #e2e8f0; }
+
+/* ---------- PANELS / LAYOUT ---------- */
+.fin-layout{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+@media(max-width:992px){ .fin-layout{ grid-template-columns:1fr; } }
+
+.fin-card, .fin-panel{
+    background:#fff;
+    border-radius:16px;
+    padding:22px;
+    margin-top:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+}
+.fin-panel{ margin-top:0; }
+
+.fin-card-title{
+    display:flex; align-items:center; gap:10px;
+    color:var(--fin-blue); font-size:16px;
+    border-bottom:2px solid #f1f5f9; padding-bottom:12px; margin-bottom:16px;
+}
+
+.fin-empty{ color:#94a3b8; font-size:13px; text-align:center; padding:16px 0; }
+.fin-empty a{ color:var(--fin-income); font-weight:600; text-decoration:none; }
+
+/* ---------- TABLES ---------- */
+.fin-table-wrap{ overflow-x:auto; }
+.fin-table{ width:100%; border-collapse:collapse; font-size:13px; text-align:right; }
+.fin-table th, .fin-table td{ padding:10px; border-bottom:1px solid #edf2f7; }
+.fin-table th{ color:#64748b; background:#f8fafc; }
+.fin-amount-in{ color:var(--fin-income); font-weight:700; }
+.fin-amount-out{ color:var(--fin-expense); font-weight:700; }
+
+/* ---------- PAYMENTS PAGE: SEARCH ---------- */
+.fin-search-wrap{ position:relative; }
+.fin-search-wrap input{
+    width:100%; padding:14px 16px; border:1px solid #e2e8f0; border-radius:12px;
+    font-size:15px; outline:none; background:#f9fafb; transition:.2s;
+}
+.fin-search-wrap input:focus{ border-color:var(--fin-income); background:#fff; }
+
+.fin-search-results{
+    position:absolute; top:56px; right:0; left:0;
+    background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.12);
+    max-height:280px; overflow-y:auto; z-index:50; display:none;
+}
+.fin-search-results.show{ display:block; }
+.fin-search-item{
+    padding:12px 16px; cursor:pointer; border-bottom:1px solid #f1f5f9;
+    display:flex; justify-content:space-between; align-items:center;
+}
+.fin-search-item:hover{ background:#f0fdf4; }
+.fin-search-item strong{ font-size:14px; color:#1e293b; }
+.fin-search-item span{ font-size:12px; color:#94a3b8; }
+.fin-search-empty{ padding:14px; color:#94a3b8; font-size:13px; text-align:center; }
+
+/* ---------- PARENT BANNER + FEE GRID ---------- */
+.fin-parent-banner{
+    display:flex; justify-content:space-between; align-items:center;
+    background:#f0fdf4; border-radius:12px; padding:14px 18px; margin-bottom:18px;
+}
+.fin-parent-banner strong{ display:block; font-size:15px; color:var(--fin-blue); }
+.fin-parent-banner span#pCode{ font-size:12px; color:#64748b; }
+.fin-chip{
+    background:var(--fin-blue); color:#fff; font-size:12px; font-weight:600;
+    padding:6px 14px; border-radius:20px; display:flex; align-items:center; gap:6px;
+}
+
+.fin-fee-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:22px;
+}
+.fin-fee-box{
+    background:#f8fafc; border-radius:12px; padding:14px; text-align:center;
+}
+.fin-fee-box span{ display:block; font-size:12px; color:#64748b; margin-bottom:6px; }
+.fin-fee-box strong{ font-size:17px; color:#1e293b; }
+.fin-fee-box.total{ background:#eff6ff; }
+.fin-fee-box.total strong{ color:var(--fin-blue); }
+.fin-fee-box.paid strong{ color:var(--fin-income); }
+.fin-fee-box.remaining{ background:#fff7ed; }
+.fin-fee-box.remaining strong{ color:#b45309; }
+
+/* ---------- PAYMENT FORM ---------- */
+.fin-form-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:20px;
+}
+.fin-form-group{ display:flex; flex-direction:column; gap:6px; }
+.fin-form-group.full{ grid-column:1 / -1; }
+.fin-form-group label{ font-size:13px; font-weight:600; color:var(--fin-blue); }
+.fin-form-group input, .fin-form-group select, .fin-form-group textarea{
+    padding:12px 14px; border:1px solid #e2e8f0; border-radius:10px; font-size:14px;
+    outline:none; background:#f9fafb; transition:.2s;
+}
+.fin-form-group input:focus, .fin-form-group select:focus, .fin-form-group textarea:focus{
+    border-color:var(--fin-income); background:#fff;
+}
+.fin-form-group textarea{ resize:vertical; min-height:80px; }
+
+.fin-btn-save{
+    background:var(--fin-income); color:#fff; border:none;
+    padding:14px 30px; border-radius:12px; font-size:15px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; gap:10px; transition:.2s;
+}
+.fin-btn-save:hover{ background:#059669; transform:translateY(-2px); }
+
+/* ---------- PAGE NAV (back link) ---------- */
+.fin-page-nav{ margin-top:18px; }
+.fin-page-nav a{
+    color:#64748b; text-decoration:none; font-size:13px; font-weight:600;
+    display:inline-flex; align-items:center; gap:8px;
+}
+.fin-page-nav a:hover{ color:var(--fin-blue); }
+
+/* ---------- LIST TOOLBAR ---------- */
+.fin-list-toolbar{
+    margin-top:20px; display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+}
+.fin-filter-tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+.fin-tab{
+    background:#fff; border:1px solid #e2e8f0; color:#64748b;
+    padding:9px 16px; border-radius:10px; font-size:13px; font-weight:600;
+    cursor:pointer; transition:.2s; display:flex; align-items:center; gap:6px;
+}
+.fin-tab span{
+    background:#f1f5f9; color:#64748b; font-size:11px; padding:1px 7px; border-radius:10px;
+}
+.fin-tab.active{ background:var(--fin-blue); color:#fff; border-color:var(--fin-blue); }
+.fin-tab.active span{ background:rgba(255,255,255,.2); color:#fff; }
+.fin-tab.paid.active{ background:var(--fin-income); border-color:var(--fin-income); }
+.fin-tab.partial.active{ background:#d97706; border-color:#d97706; }
+.fin-tab.unpaid.active{ background:var(--fin-expense); border-color:var(--fin-expense); }
+
+.fin-list-search{
+    position:relative; display:flex; align-items:center; background:#fff;
+    border:1px solid #e2e8f0; border-radius:10px; padding:0 14px; width:320px; max-width:100%;
+}
+.fin-list-search i{ color:#94a3b8; font-size:13px; }
+.fin-list-search input{
+    border:none; outline:none; background:none; padding:11px 10px; width:100%; font-size:13px;
+}
+
+/* ---------- STATUS BADGES ---------- */
+.fin-status-badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12px; font-weight:700; padding:5px 12px; border-radius:20px;
+}
+.fin-status-badge.paid{ background:#d1fae5; color:#065f46; }
+.fin-status-badge.partial{ background:#fef3c7; color:#92400e; }
+.fin-status-badge.unpaid{ background:#fee2e2; color:#991b1b; }
+
+/* ---------- ACTIONS ---------- */
+.fin-actions{ display:flex; gap:6px; }
+.fin-icon-btn{
+    width:32px; height:32px; border-radius:8px; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:#f1f5f9; color:#475569; text-decoration:none; font-size:13px; transition:.2s;
+}
+.fin-icon-btn:hover{ transform:translateY(-2px); }
+.fin-icon-btn.view:hover{ background:#e0f2fe; color:#0369a1; }
+.fin-icon-btn.receive{ background:#d1fae5; color:#065f46; }
+.fin-icon-btn.receive:hover{ background:var(--fin-income); color:#fff; }
+.fin-icon-btn.history:hover{ background:#ede9fe; color:#6d28d9; }
+
+/* ---------- MODAL ---------- */
+.fin-modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(10,25,47,.6); z-index:2000;
+    align-items:center; justify-content:center;
+}
+.fin-modal-overlay.show{ display:flex; }
+.fin-modal-box{
+    background:#fff; width:100%; max-width:520px; border-radius:18px; overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.25); margin:15px; max-height:85vh; display:flex; flex-direction:column;
+}
+.fin-modal-header{
+    background:var(--fin-blue); color:#fff; padding:16px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+}
+.fin-modal-header h3{ font-size:15px; display:flex; align-items:center; gap:8px; }
+.fin-modal-close{ background:none; border:none; color:#fff; font-size:22px; cursor:pointer; line-height:1; }
+.fin-modal-body{ padding:20px; overflow-y:auto; }
+.fin-modal-loading{ text-align:center; color:#94a3b8; padding:30px 0; }
+
+/* ---------- FORM EXTRAS ---------- */
+.fin-hint{ font-size:11px; color:#64748b; }
+.fin-hint-error{ color:var(--fin-expense); font-weight:700; }
+.fin-subtitle{ font-size:14px; color:var(--fin-blue); margin:18px 0 10px; display:flex; align-items:center; gap:8px; }
+.fin-fully-paid{
+    background:#d1fae5; color:#065f46; padding:16px; border-radius:12px; font-weight:700;
+    display:flex; align-items:center; gap:10px; margin-top:10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){ .fin-stats{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:768px){
+    .fin-stats{ grid-template-columns:1fr; }
+    .fin-fee-grid{ grid-template-columns:1fr 1fr; }
+    .fin-list-toolbar{ flex-direction:column; align-items:stretch; }
+    .fin-list-search{ width:100%; }
+}

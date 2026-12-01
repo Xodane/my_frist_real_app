@@ -1,0 +1,53 @@
+# Al-Khalil System — root .htaccess (Apache 2.4+, mod_rewrite/mod_headers recommended)
+# Place this file in the application root. It protects non-public files and
+# enforces HTTPS in production. Localhost (XAMPP) keeps working over http.
+
+Options -Indexes
+ServerSignature Off
+
+# --- 1) Never serve internal / sensitive files -------------------------------
+<FilesMatch "(?i)(^\.|\.(sql|md|txt|log|bak|old|ini|sh|ps1|py|example)$|^db_config(\.example)?\.php$|^composer\.(json|lock)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- 2) Force HTTPS (skipped on localhost so local XAMPP still works) --------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Block whole internal folders even if a per-folder .htaccess is missing
+    RewriteRule ^(sql|tests|docs|tools|deploy|includes|\.git)(/|$) - [F,L,NC]
+</IfModule>
+
+# --- 3) Extra security headers ------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # HSTS only takes effect over HTTPS (browsers ignore it on http)
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+# --- 4) Never show PHP errors to visitors (mod_php only; db_config.php also enforces this)
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>

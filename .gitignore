@@ -1,0 +1,15 @@
+# Credentials — never commit real DB config
+db_config.php
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+error_log
+
+# Uploaded/user content (if this later gets an uploads folder)
+uploads/

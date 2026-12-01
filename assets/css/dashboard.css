@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Alexandria',sans-serif;
+}
+
+:root{
+    --primary:#0A192F;
+    --secondary:#10B981;
+    --gold:#FBBF24;
+    --white:#FFFFFF;
+    --gray:#94A3B8;
+}
+
+body{
+    background:#f5f7fb;
+    direction:rtl;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    right:0;
+    width:280px;
+    height:100vh;
+    height:100dvh; /* iOS/Android dhabta ah */
+    background:var(--primary);
+    transition:.3s;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar.collapsed{
+    width:85px;
+}
+
+.sidebar.collapsed .logo-text{
+    display:none;
+}
+
+.sidebar.collapsed .menu span{
+    display:none;
+}
+
+.sidebar.collapsed .menu a{
+    justify-content:center;
+}
+
+.sidebar.collapsed .logo-section{
+    justify-content:center;
+}
+
+.logo-section{
+    height:80px;
+    min-height:80px; /* ma dhaqaaqdo marka menu-gu scroll-gareeyo */
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:20px;
+    color:white;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    flex-shrink:0; /* logo mar walba kor ku jiraa */
+}
+
+.logo-icon{
+    width:50px;
+    height:50px;
+    background:var(--secondary);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.logo-icon img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.logo-text h2{
+    font-size:18px;
+}
+
+.logo-text span{
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+.menu{
+    list-style:none;
+    margin-top:10px;
+    flex:1;                          /* buuxiya booska ka hartay logo-ka */
+    overflow-y:auto;                 /* scroll haddii menu dhereraan */
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; /* scroll siman iPhone/Safari */
+    padding-bottom:20px;
+}
+
+/* Scrollbar nadiif ah sidebar-ka gudihiisa */
+.menu::-webkit-scrollbar{
+    width:4px;
+}
+.menu::-webkit-scrollbar-track{
+    background:transparent;
+}
+.menu::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.15);
+    border-radius:4px;
+}
+.menu::-webkit-scrollbar-thumb:hover{
+    background:rgba(255,255,255,.3);
+}
+
+.menu li{
+    margin:8px 12px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:rgba(16,185,129,.15);
+}
+
+.menu a.active{
+    background:var(--secondary);
+}
+
+.menu i{
+    width:25px;
+    text-align:center;
+}
+
+.submenu{
+    display:none;
+    list-style:none;
+    padding-right:20px;
+    margin-top:8px;
+}
+
+.submenu li{
+    margin:8px 0;
+}
+
+.submenu a{
+    display:block;
+    padding:10px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.submenu.show{
+    display:block;
+}
+
+.arrow{
+    margin-right:auto;
+    transition:.3s;
+}
+
+.arrow.rotate{
+    transform:rotate(180deg);
+}
+
+/*..........................*/
+.ka a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: red;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.ka a:hover {
+    background: #18ce07;
+    box-shadow: 0 12px 25px rgba(7, 240, 38, 0.6);
+    transform: translateY(-2px);
+}
+
+li:last-child a i {
+    font-size: 18px;
+}
+/*........................*/
+
+.main-content{
+    margin-right:280px;
+    padding:25px;
+    transition:.3s;
+}
+
+.topbar{
+    background:#fff;
+    padding:15px 25px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+}
+
+#toggleSidebar{
+    border:none;
+    background:none;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.cards{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    transition:.3s;
+    border-right:5px solid var(--secondary);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card i{
+    font-size:35px;
+    color:var(--secondary);
+    margin-bottom:15px;
+}
+
+.card h3{
+    font-size:28px;
+    color:var(--primary);
+}
+
+.card p{
+    color:var(--gray);
+    margin-top:5px;
+}
+
+.search-box{
+    background:#f3f4f6;
+    padding:10px 15px;
+    border-radius:10px;
+    width:350px;
+}
+
+.search-box input{
+    border:none;
+    background:none;
+    outline:none;
+    width:90%;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.profile-wrapper{
+    position:relative;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    background:white;
+    padding:8px 12px;
+    border-radius:12px;
+}
+
+.profile img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile-menu{
+    position:absolute;
+    top:60px;
+    left:0;
+    width:240px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    display:none;
+    z-index:1000;
+}
+
+.profile-menu.show{
+    display:block;
+}
+
+.profile-menu a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    text-decoration:none;
+    color:#333;
+}
+
+.profile-menu a:hover{
+    background:#f5f7fb;
+}
+
+.notification-wrapper{
+    position:relative;
+}
+
+.notification-btn{
+    position:relative;
+    border:none;
+    background:white;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.notification-badge{
+    position:absolute;
+    top:5px;
+    right:5px;
+    width:18px;
+    height:18px;
+    background:red;
+    color:white;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.notification-menu{
+    position:absolute;
+    top:65px;
+    left:0;
+    width:300px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    display:none;
+    z-index:1000;
+}
+
+.notification-menu.show{
+    display:block;
+}
+
+.notification-header{
+    padding:15px;
+    background:var(--primary);
+    color:white;
+    font-weight:600;
+}
+
+.notification-menu a{
+    display:block;
+    padding:15px;
+    color:#333;
+    text-decoration:none;
+}
+
+.notification-menu a:hover{
+    background:#f5f7fb;
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet (max 1024px)
+   ============================================================ */
+@media(max-width:1024px){
+
+    .search-box{
+        width:200px;
+    }
+
+    .profile span{
+        display:none;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile (max 768px)
+   ============================================================ */
+@media(max-width:768px){
+
+    /* Sidebar: مخفي خارج الشاشة */
+    .sidebar{
+        right:-280px;
+        width:280px !important;
+        z-index:1000;
+        transition: right .3s ease;
+    }
+
+    /* فتح Sidebar على الموبايل */
+    .sidebar.mobile-open{
+        right:0;
+        box-shadow:-5px 0 25px rgba(0,0,0,.25);
+    }
+
+    /* إلغاء تأثير collapsed على الموبايل */
+    .sidebar.collapsed{
+        width:280px !important;
+    }
+
+    .sidebar.collapsed .logo-text,
+    .sidebar.collapsed .menu span,
+    .sidebar.collapsed .arrow{
+        display:block !important;
+    }
+
+    .sidebar.collapsed .menu a{
+        justify-content:flex-start !important;
+        padding:15px !important;
+    }
+
+    .sidebar.collapsed .logo-section{
+        justify-content:flex-start !important;
+        padding:20px !important;
+    }
+
+    /* Main content بدون margin */
+    .main-content{
+        margin-right:0 !important;
+        padding:15px;
+    }
+
+    /* Topbar */
+    .topbar{
+        padding:10px 15px;
+        gap:10px;
+        flex-wrap:nowrap;
+    }
+
+    .topbar h2{
+        font-size:13px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        max-width:130px;
+    }
+
+    /* إخفاء البحث */
+    .search-box{
+        display:none;
+    }
+
+    /* تصغير notification menu */
+    .notification-menu{
+        width:260px;
+        right:-10px;
+        left:auto;
+    }
+
+    /* profile menu */
+    .profile-menu{
+        right:0;
+        left:auto;
+        width:200px;
+    }
+
+    /* Cards عمود واحد */
+    .cards{
+        grid-template-columns:1fr;
+        gap:15px;
+        margin-top:15px;
+    }
+}
+
+/* ============================================================
+   OVERLAY — طبقة معتمة خلف Sidebar على الموبايل
+   ============================================================ */
+.sidebar-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:999;
+}
+
+.sidebar-overlay.show{
+    display:block;
+}

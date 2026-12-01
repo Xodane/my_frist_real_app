@@ -1,0 +1,321 @@
+/* ==========================================================
+   TEACHER DASHBOARD REDESIGN
+   Adds on top of dashboard.css — dashboard.css itself is
+   untouched, sidebar/header behavior is untouched.
+   Scoped to .td-dashboard so it never leaks elsewhere.
+   ========================================================== */
+
+.td-dashboard,
+.td-dashboard * {
+    font-family: 'Cairo', sans-serif;
+}
+
+.td-dashboard {
+    --td-blue: #0A192F;
+    --td-blue-light: #16345c;
+    --td-green: #10B981;
+    --td-gold: #FBBF24;
+    --td-red: #ef4444;
+    --td-gray: #64748b;
+    --td-bg: #f4f6fa;
+    padding-bottom: 10px;
+}
+
+
+/* ---------- 1. HERO SECTION ---------- */
+.td-hero{
+    position:relative;
+    margin:20px;
+    border-radius:20px;
+    overflow:hidden;
+    background:linear-gradient(135deg, var(--td-blue) 0%, var(--td-blue-light) 100%);
+    box-shadow:0 10px 30px rgba(10,25,47,.25);
+}
+
+.td-hero-pattern{
+    position:absolute;
+    inset:0;
+    opacity:.08;
+    background-image:
+        repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,.5) 18px 19px),
+        repeating-linear-gradient(-45deg, transparent 0 18px, rgba(255,255,255,.5) 18px 19px);
+    pointer-events:none;
+}
+
+.td-hero-content{
+    position:relative;
+    z-index:1;
+    padding:28px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.td-hero-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.td-hero-avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:rgba(255,255,255,.1);
+    border:3px solid var(--td-green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.td-hero-avatar img{ width:100%; height:100%; object-fit:cover; }
+.td-hero-avatar i{ font-size:34px; color:#cbd5e1; }
+
+.td-hero-greeting{
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:4px;
+}
+
+.td-hero-left h1{
+    color:white;
+    font-size:23px;
+    margin-bottom:8px;
+}
+
+.td-hero-meta{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+.td-status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+.td-status-badge i{ font-size:7px; }
+.td-status-badge.active{ background:rgba(16,185,129,.18); color:var(--td-green); }
+.td-status-badge.inactive{ background:rgba(239,68,68,.18); color:var(--td-red); }
+
+.td-hero-date{
+    text-align:left;
+    color:white;
+}
+.td-hero-date .td-day{
+    display:block;
+    color:var(--td-gold);
+    font-weight:700;
+    font-size:15px;
+}
+.td-hero-date .td-date{
+    display:block;
+    color:#cbd5e1;
+    font-size:13px;
+    margin:2px 0 8px;
+}
+.td-hero-date .td-clock{
+    display:block;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+/* ---------- 2. QUICK STATISTICS ---------- */
+.td-stats{
+    margin:0 20px 20px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+}
+
+.td-stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+    transition:.25s;
+}
+.td-stat-card:hover{ transform:translateY(-3px); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+
+.td-stat-icon{
+    width:52px; height:52px;
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+    flex-shrink:0;
+}
+.td-stat-icon.blue{ background:#e0f2fe; color:var(--td-blue); }
+.td-stat-icon.green{ background:#d1fae5; color:var(--td-green); }
+.td-stat-icon.gold{ background:#fef9c3; color:#b45309; }
+.td-stat-icon.red{ background:#fee2e2; color:var(--td-red); }
+
+.td-stat-info h3{ font-size:26px; color:#1e293b; margin-bottom:2px; }
+.td-stat-info p{ font-size:13px; color:var(--td-gray); font-weight:600; }
+
+/* ---------- LAYOUT ---------- */
+.td-layout{
+    margin:0 20px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+@media(max-width:992px){ .td-layout{ grid-template-columns:1fr; } }
+
+.td-panel{
+    background:#fff;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+.td-panel-title{
+    display:flex; align-items:center; gap:10px;
+    font-size:15px;
+    color:var(--td-blue);
+    border-bottom:2px solid #f1f5f9;
+    padding-bottom:12px;
+    margin-bottom:16px;
+}
+
+/* ---------- 4. TODAY'S TASKS ---------- */
+.td-task{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--td-bg);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    border-right:4px solid #cbd5e1;
+    transition:.2s;
+}
+.td-task.active{ border-right-color:var(--td-gold); background:#fffbeb; }
+.td-task.done{ border-right-color:var(--td-green); }
+.td-task.purple{ border-right-color:#a855f7; }
+.td-task-info h4{ font-size:14px; color:#1e293b; margin-bottom:3px; }
+.td-task-info p{ font-size:12px; color:var(--td-gray); }
+.td-task-btn{
+    background:var(--td-blue);
+    color:#fff; text-decoration:none;
+    padding:8px 16px; border-radius:8px;
+    font-size:12px; font-weight:700;
+    transition:.2s;
+}
+.td-task-btn:hover{ transform:translateY(-2px); opacity:.9; }
+.td-task-btn.purple{ background:#a855f7; }
+
+/* ---------- 5. QURAN PROGRESS ---------- */
+.td-quran-summary{ display:flex; flex-direction:column; gap:10px; }
+.td-quran-numbers strong{ font-size:20px; color:var(--td-blue); }
+.td-quran-numbers span{ font-size:13px; color:var(--td-gray); margin-right:8px; }
+.td-progress-bar{
+    width:100%; height:10px; background:#e2e8f0; border-radius:10px; overflow:hidden;
+}
+.td-progress-fill{
+    height:100%; background:linear-gradient(90deg, var(--td-green), #34d399);
+    border-radius:10px; transition:width .4s ease;
+}
+.td-progress-pct{ font-size:13px; font-weight:700; color:var(--td-green); align-self:flex-start; }
+
+.td-empty-note{
+    color:var(--td-gray); font-size:13px; text-align:center; padding:14px 0;
+}
+.td-empty-note a{ color:var(--td-green); font-weight:600; text-decoration:none; }
+
+/* ---------- FOLLOWUP TABLE ---------- */
+.td-table-wrap{ overflow-x:auto; }
+.td-table{ width:100%; border-collapse:collapse; font-size:13px; text-align:right; }
+.td-table th, .td-table td{ padding:10px; border-bottom:1px solid #edf2f7; }
+.td-table th{ color:var(--td-gray); background:var(--td-bg); }
+.td-badge{ padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.td-badge.pending{ background:#ffedd5; color:#ea580c; }
+.td-badge.resolved{ background:#d1e7dd; color:#0f5132; }
+.td-badge.called{ background:#e0f2fe; color:#0369a1; }
+
+/* ---------- 3. QUICK ACCESS ---------- */
+.td-quick-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
+}
+.td-quick-tile{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:var(--td-bg);
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:18px 8px;
+    text-decoration:none;
+    color:#334155;
+    transition:.2s;
+    gap:6px;
+}
+.td-quick-tile i{ font-size:20px; color:var(--td-blue); }
+.td-quick-tile span{ font-size:13px; font-weight:700; }
+.td-quick-tile small{ font-size:10px; color:var(--td-gray); }
+.td-quick-tile:hover{
+    background:var(--td-blue); color:#fff; border-color:var(--td-blue);
+    transform:translateY(-3px);
+}
+.td-quick-tile:hover i, .td-quick-tile:hover small{ color:#fff; }
+
+/* ---------- 6. RECENT ACTIVITY TIMELINE ---------- */
+.td-timeline{ position:relative; padding-right:16px; }
+.td-timeline::before{
+    content:""; position:absolute; right:20px; top:4px; bottom:4px; width:2px; background:#e2e8f0;
+}
+.td-timeline-item{ display:flex; gap:14px; padding:10px 0; position:relative; }
+.td-timeline-icon{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--td-blue); color:var(--td-green);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; flex-shrink:0; z-index:1;
+}
+.td-timeline-content p{ font-size:13px; font-weight:600; color:#334155; margin-bottom:3px; }
+.td-timeline-content span{ font-size:11px; color:var(--td-gray); }
+
+/* ---------- ALERT (kept, restyled) ---------- */
+.td-dashboard .alert-bar{
+    margin:20px;
+    background:#fee2e2;
+    color:#991b1b;
+    border-right:5px solid var(--td-red);
+    padding:15px 18px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:14px;
+}
+
+/* ---------- 11. FOOTER ---------- */
+.td-footer{
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    color:var(--td-gray); font-size:12px;
+    padding:16px 0 4px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){
+    .td-stats{ grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:768px){
+    .td-hero-content{ flex-direction:column; align-items:flex-start; }
+    .td-hero-date{ text-align:right; }
+    .td-stats{ grid-template-columns:1fr; margin:0 15px 15px; }
+    .td-layout{ margin:0 15px; }
+    .td-hero{ margin:15px; }
+    .td-quick-grid{ grid-template-columns:1fr 1fr; }
+}
